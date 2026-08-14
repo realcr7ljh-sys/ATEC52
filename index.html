@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css" />
+  <title>ATEC — 글로벌 No.1 자동화 플랫폼 | Global No.1 Automation Platform</title>
+  <meta name="description" content="에이텍은 금융·유통 자동화 플랫폼 전문기업입니다. ATEC is a global automation platform company." />
+  <style>
+    :root {
+      --bg: #fff;
+      --elevated: #f5f5f7;
+      --elevated-2: #f5f5f7;
+      --text: #1d1d1f;
+      --sub: #6e6e73;
+      --muted: #86868b;
+      --blue: #0066cc;
+      --blue-hover: #0077ed;
+      --atec: #d8005e;
+      --atec-ko: #5a6270;
+      --line: rgba(0, 0, 0, 0.08);
+      --nav-h: 48px;
+      --gap: 12px;
+      --radius: 18px;
+      --max: 980px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro KR", "Apple SD Gothic Neo", Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.333;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; background: none; border: 0; color: inherit; cursor: pointer; }
+    .skip {
+      position: absolute; left: -999px; top: 0;
+      background: #fff; color: #000; padding: 8px 12px; z-index: 100;
+    }
+    .skip:focus { left: 8px; top: 8px; }
+
+    /* NAV */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      height: var(--nav-h);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .nav-inner {
+      max-width: 1024px; margin: 0 auto; height: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 22px; gap: 16px;
+    }
+    .logo {
+      display: flex; align-items: baseline; gap: 7px;
+      font-family: "NanumSquare", "NanumSquareOTF", sans-serif;
+      letter-spacing: 0; line-height: 1;
+    }
+    .logo b {
+      font-size: 20px; font-weight: 800; color: var(--atec);
+      letter-spacing: 0.02em;
+    }
+    .logo span {
+      font-size: 13px; font-weight: 400; color: var(--atec-ko);
+      letter-spacing: 0;
+    }
+    .mark {
+      font-family: "NanumSquare", "NanumSquareOTF", sans-serif;
+      font-weight: 800;
+      color: var(--atec);
+      letter-spacing: 0.02em;
+    }
+    .mark-ko {
+      font-family: "NanumSquare", "NanumSquareOTF", sans-serif;
+      font-weight: 400;
+      color: var(--atec-ko);
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 28px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px; color: #1d1d1f; display: flex; flex-direction: column;
+      align-items: center; line-height: 1.15; letter-spacing: -0.01em;
+    }
+    .nav-links a small { color: var(--muted); font-size: 9px; font-weight: 400; }
+    .nav-links a:hover { color: #000; }
+    .menu-btn {
+      display: none; width: 40px; height: 40px;
+      align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+    }
+    .menu-btn i {
+      display: block; width: 16px; height: 1px; background: #1d1d1f;
+    }
+
+    /* BILLBOARDS */
+    .stage { display: flex; flex-direction: column; gap: var(--gap); padding: var(--gap) 0 0; }
+    .billboard {
+      background: #fff;
+      min-height: min(92vh, 780px);
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; overflow: hidden; position: relative;
+    }
+    .billboard.alt { background: #f5f5f7; }
+    .copy {
+      padding: 64px 24px 12px; max-width: 820px; position: relative; z-index: 2;
+    }
+    .eyebrow {
+      font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--sub); font-weight: 600; margin-bottom: 10px;
+    }
+    .eyebrow em { font-style: normal; color: #6e6e73; }
+    .eyebrow .mark { font-size: inherit; font-weight: 800; }
+    .eyebrow em.mark-ko { color: var(--atec-ko); }
+    h1, h2 {
+      font-weight: 600; letter-spacing: -0.03em;
+    }
+    h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.08; }
+    h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.1; }
+    .sub-ko {
+      margin-top: 12px; font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 400; color: #1d1d1f;
+    }
+    .sub-en {
+      margin-top: 6px; font-size: clamp(14px, 1.6vw, 17px);
+      color: var(--sub); font-weight: 400;
+    }
+    .ctas {
+      margin-top: 22px; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
+    }
+    .ctas a {
+      color: var(--blue); font-size: 17px; font-weight: 400;
+    }
+    .ctas a:hover { color: var(--blue-hover); text-decoration: underline; }
+    .ctas a span { display: block; font-size: 11px; color: #5a9fd6; margin-top: 2px; }
+    .ctas a:hover span { color: var(--blue-hover); }
+
+    /* PLACEHOLDER STAGE */
+    .visual {
+      flex: 1; width: 100%; min-height: 340px;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 20px 24px 48px; position: relative;
+    }
+    .visual::before {
+      content: "이미지 예정 · Image coming soon";
+      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+      font-size: 11px; color: var(--muted); letter-spacing: 0.04em; z-index: 3;
+    }
+    .visual.has-photo::before,
+    .about-visual.has-photo::after { display: none; }
+    .visual.has-photo { align-items: center; padding-bottom: 36px; }
+    .photo {
+      max-height: min(520px, 56vh);
+      max-width: min(92%, 760px);
+      width: auto; height: auto; object-fit: contain;
+    }
+    .photo.blend { mix-blend-mode: multiply; }
+    .photo.shadow { filter: drop-shadow(0 24px 40px rgba(0,0,0,0.14)); }
+    .photo-row {
+      display: flex; align-items: flex-end; justify-content: center; gap: 20px; width: 100%;
+    }
+    .photo-row .photo { max-height: min(440px, 50vh); max-width: 46%; }
+    .billboard.hero-minimal {
+      min-height: 100vh;
+      height: 100vh;
+      background: #fafafa;
+      justify-content: center;
+      perspective: 1200px;
+    }
+    .billboard.hero-minimal .copy {
+      padding: 96px 24px 80px;
+      z-index: 2;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.62) 46%, transparent 78%);
+    }
+    .billboard.hero-minimal h1 {
+      font-size: clamp(44px, 7vw, 80px);
+      letter-spacing: -0.045em;
+    }
+    .hero-parallax {
+      position: absolute; inset: 0;
+      pointer-events: none; overflow: hidden;
+      transform-style: preserve-3d;
+      /* log-like edge fade: steep near the rim, then a long opaque plateau */
+      -webkit-mask-image:
+        linear-gradient(to right,
+          transparent 0%,
+          rgba(0,0,0,0.38) 1.2%,
+          rgba(0,0,0,0.62) 2.4%,
+          rgba(0,0,0,0.82) 4.5%,
+          rgba(0,0,0,0.94) 7%,
+          #000 10%,
+          #000 90%,
+          rgba(0,0,0,0.94) 93%,
+          rgba(0,0,0,0.82) 95.5%,
+          rgba(0,0,0,0.62) 97.6%,
+          rgba(0,0,0,0.38) 98.8%,
+          transparent 100%),
+        linear-gradient(to bottom,
+          transparent 0%,
+          rgba(0,0,0,0.38) 1.2%,
+          rgba(0,0,0,0.62) 2.4%,
+          rgba(0,0,0,0.82) 4.5%,
+          rgba(0,0,0,0.94) 7%,
+          #000 11%,
+          #000 89%,
+          rgba(0,0,0,0.94) 93%,
+          rgba(0,0,0,0.82) 95.5%,
+          rgba(0,0,0,0.62) 97.6%,
+          rgba(0,0,0,0.38) 98.8%,
+          transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right,
+          transparent 0%,
+          rgba(0,0,0,0.38) 1.2%,
+          rgba(0,0,0,0.62) 2.4%,
+          rgba(0,0,0,0.82) 4.5%,
+          rgba(0,0,0,0.94) 7%,
+          #000 10%,
+          #000 90%,
+          rgba(0,0,0,0.94) 93%,
+          rgba(0,0,0,0.82) 95.5%,
+          rgba(0,0,0,0.62) 97.6%,
+          rgba(0,0,0,0.38) 98.8%,
+          transparent 100%),
+        linear-gradient(to bottom,
+          transparent 0%,
+          rgba(0,0,0,0.38) 1.2%,
+          rgba(0,0,0,0.62) 2.4%,
+          rgba(0,0,0,0.82) 4.5%,
+          rgba(0,0,0,0.94) 7%,
+          #000 11%,
+          #000 89%,
+          rgba(0,0,0,0.94) 93%,
+          rgba(0,0,0,0.82) 95.5%,
+          rgba(0,0,0,0.62) 97.6%,
+          rgba(0,0,0,0.38) 98.8%,
+          transparent 100%);
+      mask-composite: intersect;
+    }
+    .hero-float {
+      position: absolute;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 24px 40px rgba(0,0,0,0.08));
+      will-change: transform;
+      user-select: none;
+      animation: hero-idle 12s ease-in-out infinite;
+      opacity: 0.45;
+    }
+    .hero-float-a {
+      left: -22%;
+      top: 50%;
+      height: 160vh;
+      animation-delay: 0s;
+      transform: translateY(-50%);
+      -webkit-mask-image: radial-gradient(ellipse 82% 92% at 58% 48%,
+        #000 0%, #000 62%, rgba(0,0,0,0.92) 74%, rgba(0,0,0,0.62) 86%, rgba(0,0,0,0.28) 94%, transparent 100%);
+      mask-image: radial-gradient(ellipse 82% 92% at 58% 48%,
+        #000 0%, #000 62%, rgba(0,0,0,0.92) 74%, rgba(0,0,0,0.62) 86%, rgba(0,0,0,0.28) 94%, transparent 100%);
+    }
+    .hero-float-b {
+      right: -24%;
+      top: 50%;
+      height: 150vh;
+      animation-delay: -3.2s;
+      transform: translateY(-50%);
+      -webkit-mask-image: radial-gradient(ellipse 82% 92% at 42% 48%,
+        #000 0%, #000 62%, rgba(0,0,0,0.92) 74%, rgba(0,0,0,0.62) 86%, rgba(0,0,0,0.28) 94%, transparent 100%);
+      mask-image: radial-gradient(ellipse 82% 92% at 42% 48%,
+        #000 0%, #000 62%, rgba(0,0,0,0.92) 74%, rgba(0,0,0,0.62) 86%, rgba(0,0,0,0.28) 94%, transparent 100%);
+    }
+    .hero-float-c {
+      display: none;
+    }
+    @keyframes hero-idle {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-float { animation: none; }
+    }
+    @media (max-width: 734px) {
+      .hero-float-a { left: -40%; height: 140vh; }
+      .hero-float-b { right: -48%; height: 130vh; }
+    }
+    .thumb img {
+      height: 86px; width: auto; max-width: 100%; object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+    .device-card .mock img {
+      max-height: 158px; max-width: 92%; object-fit: contain;
+    }
+    .device-card .mock img.blend { mix-blend-mode: multiply; }
+    .news-thumb { padding: 0; overflow: hidden; }
+    .news-thumb img { width: 100%; height: 160px; object-fit: cover; display: block; }
+    .news-thumb span { display: none; }
+    .glow {
+      position: absolute; inset: auto; width: 70%; height: 55%;
+      border-radius: 50%; filter: blur(60px); opacity: 0.22; pointer-events: none;
+    }
+
+    /* CSS product silhouettes */
+    .atm {
+      width: min(280px, 70vw); height: 340px; position: relative;
+      background: linear-gradient(180deg, #3a3a3e 0%, #1c1c1e 100%);
+      border-radius: 18px 18px 10px 10px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+    .atm .screen {
+      margin: 28px 22px 12px; height: 150px; border-radius: 8px;
+      background: linear-gradient(180deg, #163a6b, #0b1c33);
+      box-shadow: inset 0 0 0 2px #111;
+    }
+    .atm .slot {
+      margin: 14px 40px 0; height: 8px; border-radius: 4px; background: #0a0a0a;
+    }
+    .atm .pad {
+      margin: 22px auto 0; width: 46%; height: 70px; border-radius: 8px; background: #111;
+    }
+
+    .kiosk {
+      width: min(220px, 58vw); height: 360px; position: relative;
+      background: linear-gradient(180deg, #2c2c2e, #111);
+      border-radius: 24px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.55);
+    }
+    .kiosk .screen {
+      position: absolute; inset: 16px 14px 90px;
+      border-radius: 16px; background: linear-gradient(180deg, #1b4d3e, #0d241d);
+    }
+    .kiosk .base {
+      position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+      width: 70%; height: 48px; border-radius: 8px; background: #1a1a1c;
+    }
+
+    .globe-atm {
+      display: flex; align-items: flex-end; gap: 28px;
+    }
+    .pill {
+      width: 160px; height: 280px; border-radius: 80px;
+      background: linear-gradient(180deg, #4a5560, #1c1c1e);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    .pill .dot {
+      position: absolute; top: 36px; left: 50%; transform: translateX(-50%);
+      width: 72px; height: 72px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #7eb6ff, #1a3a66);
+    }
+    .pill.small { width: 120px; height: 210px; opacity: 0.75; }
+
+    .esl-pack { display: flex; gap: 14px; align-items: flex-end; }
+    .esl {
+      width: 150px; height: 92px; border-radius: 10px;
+      background: linear-gradient(180deg, #e8e8ed, #c8c8d0);
+      color: #111; display: flex; flex-direction: column; justify-content: center;
+      padding: 12px 14px; text-align: left;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .esl b { font-size: 13px; }
+    .esl em { font-style: normal; font-size: 22px; font-weight: 700; }
+    .esl small { color: #555; font-size: 10px; }
+    .esl:nth-child(2) { height: 110px; transform: translateY(-10px); }
+    .esl:nth-child(3) { opacity: 0.85; }
+
+    .card-dev {
+      width: min(320px, 80vw); height: 200px; border-radius: 16px;
+      background: linear-gradient(135deg, #1e3a5f, #0b1524 55%, #111);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+      position: relative; overflow: hidden;
+    }
+    .card-dev::after {
+      content: ""; position: absolute; right: -20px; top: -20px;
+      width: 140px; height: 140px; border-radius: 50%;
+      border: 18px solid rgba(255,255,255,0.08);
+    }
+    .card-dev .chip {
+      position: absolute; left: 28px; top: 36px; width: 44px; height: 34px;
+      border-radius: 6px; background: linear-gradient(180deg, #d4b46a, #9a7430);
+    }
+    .card-dev p {
+      position: absolute; left: 28px; bottom: 28px; font-size: 13px; letter-spacing: 0.18em;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .nodes {
+      width: min(420px, 86vw); height: 260px; position: relative;
+    }
+    .node {
+      position: absolute; width: 18px; height: 18px; border-radius: 50%;
+      background: #2997ff; box-shadow: 0 0 20px #2997ff;
+    }
+    .nodes svg { width: 100%; height: 100%; }
+
+    /* Detailed devices */
+    .atm.lc71 { width: min(300px, 72vw); height: 380px; border-radius: 12px 12px 8px 8px; }
+    .atm.lc71 .screen {
+      margin: 22px 16px 10px; height: 168px; border-radius: 6px;
+      background: linear-gradient(180deg, #1a4a8a, #0c2344);
+      position: relative;
+    }
+    .atm.lc71 .screen::after {
+      content: "23\""; position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.35); font-size: 22px; font-weight: 600; letter-spacing: 0.08em;
+    }
+    .atm.lc71 .slot { margin: 10px 48px 0; }
+    .atm.lc71 .keys {
+      margin: 16px auto 0; width: 58%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    }
+    .atm.lc71 .keys i { height: 10px; background: #2a2a2e; border-radius: 2px; display: block; }
+
+    .tcr {
+      width: min(260px, 70vw); height: 210px; position: relative;
+      background: linear-gradient(180deg, #4a4a4e, #1c1c1e);
+      border-radius: 14px 14px 8px 8px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.28);
+    }
+    .tcr .hopper {
+      position: absolute; top: 18px; left: 22px; right: 22px; height: 52px;
+      border-radius: 8px; background: #111; box-shadow: inset 0 8px 16px rgba(0,0,0,0.5);
+    }
+    .tcr .panel {
+      position: absolute; bottom: 18px; left: 22px; right: 22px; height: 70px;
+      border-radius: 8px; background: linear-gradient(180deg, #2a5080, #163050);
+    }
+
+    .settle {
+      width: min(240px, 64vw); height: 300px;
+      background: linear-gradient(180deg, #3d3d42, #18181a);
+      border-radius: 16px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.28);
+      position: relative;
+    }
+    .settle .screen {
+      position: absolute; top: 18px; left: 16px; right: 16px; height: 130px;
+      border-radius: 10px; background: linear-gradient(180deg, #1b4d3e, #0d241d);
+    }
+    .settle .tray {
+      position: absolute; bottom: 22px; left: 28px; right: 28px; height: 14px;
+      border-radius: 4px; background: #0a0a0a;
+    }
+
+    .desk {
+      width: min(340px, 86vw); height: 160px;
+      background: linear-gradient(180deg, #e8e8ed, #c5c5cc);
+      border-radius: 18px 18px 6px 6px;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.18);
+      position: relative;
+    }
+    .desk .glass {
+      position: absolute; top: 16px; left: 18px; right: 18px; height: 88px;
+      border-radius: 10px; background: linear-gradient(180deg, #9ec4ea, #4a7aaa);
+    }
+
+    .term {
+      width: 88px; height: 118px; border-radius: 12px;
+      background: linear-gradient(180deg, #2c2c30, #111);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.22);
+      position: relative;
+    }
+    .term .lcd {
+      position: absolute; top: 12px; left: 10px; right: 10px; height: 58px;
+      border-radius: 6px; background: linear-gradient(180deg, #1a3a66, #0b1c33);
+    }
+    .term .rfid {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 3px solid #3a6ea8;
+    }
+    .term.stand { height: 160px; width: 70px; border-radius: 8px; }
+    .term.stand::after {
+      content: ""; position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
+      width: 90px; height: 8px; border-radius: 4px; background: #2a2a2e;
+    }
+    .term.gate { width: 52px; height: 170px; border-radius: 6px; }
+    .term-row { display: flex; align-items: flex-end; gap: 18px; }
+
+    .devices { background: #fff; padding: 80px 24px 88px; }
+    .devices-head { text-align: center; margin-bottom: 56px; }
+    .devices-head h2 { font-size: clamp(32px, 5vw, 48px); }
+    .device-group { max-width: 1100px; margin: 0 auto 64px; }
+    .device-group:last-child { margin-bottom: 0; }
+    .device-group h3 {
+      font-size: 21px; font-weight: 600; margin-bottom: 4px; text-align: center;
+    }
+    .device-group .group-en {
+      text-align: center; color: var(--sub); font-size: 14px; margin-bottom: 28px;
+    }
+    .device-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    }
+    .device-grid.three { grid-template-columns: repeat(3, 1fr); max-width: 860px; margin: 0 auto; }
+    .device-card {
+      background: var(--elevated); border-radius: var(--radius);
+      padding: 28px 16px 24px; text-align: center; min-height: 320px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .device-card .mock {
+      height: 168px; width: 100%;
+      display: flex; align-items: flex-end; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .device-card .mock .atm,
+    .device-card .mock .tcr,
+    .device-card .mock .settle,
+    .device-card .mock .kiosk,
+    .device-card .mock .desk,
+    .device-card .mock .term { transform: scale(0.48); transform-origin: bottom center; }
+    .device-card .mock .kiosk { height: 360px; }
+    .device-card .mock .esl-pack { transform: scale(0.62); transform-origin: bottom center; }
+    .device-card strong { display: block; font-size: 17px; font-weight: 600; }
+    .device-card .ko { font-size: 13px; color: var(--sub); margin: 4px 0 10px; }
+    .device-card .spec { font-size: 12px; color: var(--sub); line-height: 1.45; max-width: 220px; }
+    .device-card .go { margin-top: 12px; font-size: 13px; color: var(--blue); }
+
+    .spec-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      margin-top: 18px; max-width: 640px; margin-left: auto; margin-right: auto;
+    }
+    .spec-pills span {
+      font-size: 12px; color: #1d1d1f; background: #f5f5f7;
+      border-radius: 999px; padding: 6px 12px;
+    }
+
+    @media (max-width: 920px) {
+      .device-grid, .device-grid.three { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .device-grid, .device-grid.three { grid-template-columns: 1fr; }
+    }
+
+    /* LINEUP — Apple product overview */
+    .lineup {
+      background: #fff; padding: 88px 24px 72px; text-align: center;
+    }
+    .lineup h2 { font-size: clamp(32px, 5vw, 48px); }
+    .lineup .sub-en { margin-bottom: 48px; }
+    .lineup-row {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+    }
+    .lineup-item {
+      padding: 8px 6px 16px; border-radius: 12px;
+      transition: background 0.2s;
+    }
+    .lineup-item:hover { background: var(--elevated); }
+    .thumb {
+      height: 92px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+    }
+    .thumb-box {
+      width: 52px; height: 72px; border-radius: 8px;
+      background: linear-gradient(180deg, #3a3a3e, #1d1d1f);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+    .thumb-box.wide { width: 70px; height: 44px; border-radius: 6px; }
+    .thumb-box.round { width: 44px; height: 64px; border-radius: 22px; }
+    .thumb-box.card { width: 64px; height: 40px; border-radius: 6px; }
+    .thumb-box.dot-net {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #5aa7ff, #163a66);
+    }
+    .lineup-item strong {
+      display: block; font-size: 14px; font-weight: 600; margin-bottom: 2px;
+    }
+    .lineup-item .ko { font-size: 12px; color: var(--sub); margin-bottom: 10px; }
+    .lineup-item .go {
+      font-size: 12px; color: var(--blue);
+    }
+    .lineup-item:hover .go { text-decoration: underline; }
+
+    /* 2-COL TILES */
+    .grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap);
+      padding: 0 0 var(--gap); max-width: 100%;
+    }
+    @media (min-width: 1100px) {
+      .grid { padding-left: var(--gap); padding-right: var(--gap); }
+    }
+    .tile {
+      background: var(--elevated-2);
+      min-height: 580px;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; overflow: hidden; border-radius: 0;
+    }
+    .tile .copy { padding-top: 48px; }
+    .tile h2 { font-size: clamp(28px, 3vw, 40px); }
+    .tile .visual.has-photo { min-height: 280px; }
+    .tile .visual.has-photo .photo { max-height: 300px; }
+
+    /* ABOUT */
+    .about {
+      background: var(--elevated-2);
+      min-height: 520px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      align-items: center;
+    }
+    .about-copy { padding: 72px 48px; max-width: 560px; text-align: left; }
+    .about-copy h2 { font-size: clamp(28px, 3.4vw, 44px); }
+    .about-visual {
+      min-height: 420px; position: relative;
+      background: url("images/fin-biz-1.png") center 20% / cover no-repeat;
+    }
+    .about-visual::after {
+      content: "이미지 예정 · Image coming soon";
+      position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+      font-size: 11px; color: var(--muted);
+    }
+
+    /* NEWS */
+    .news { padding: 80px 24px 96px; background: #fff; }
+    .news-head { text-align: center; margin-bottom: 40px; }
+    .news-head h2 { font-size: clamp(28px, 4vw, 40px); }
+    .news-track {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .news-card {
+      background: var(--elevated); border-radius: var(--radius); overflow: hidden;
+      text-align: left;
+    }
+    .news-thumb {
+      height: 160px;
+      background: linear-gradient(135deg, #dce7f2, #eef1f5);
+      position: relative;
+    }
+    .news-thumb span {
+      position: absolute; bottom: 12px; left: 14px;
+      font-size: 10px; color: var(--muted);
+    }
+    .news-card body, .news-card .meta { padding: 0 18px; }
+    .news-card .meta {
+      padding-top: 16px; font-size: 12px; color: var(--sub);
+    }
+    .news-card h3 {
+      padding: 8px 18px 20px; font-size: 16px; font-weight: 600; line-height: 1.35;
+    }
+    .news-card p.en {
+      padding: 0 18px 20px; font-size: 12px; color: var(--sub);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #f5f5f7; color: #1d1d1f; padding: 28px 24px 48px;
+    }
+    .foot-inner { max-width: 980px; margin: 0 auto; }
+    .legal {
+      font-size: 12px; color: #6e6e73; line-height: 1.5;
+      padding-bottom: 16px; border-bottom: 1px solid #d2d2d7; margin-bottom: 24px;
+    }
+    .legal a { color: #0066cc; }
+    .cols {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    }
+    .cols h4 {
+      font-size: 12px; font-weight: 600; margin-bottom: 10px;
+    }
+    .cols h4 small { display: block; color: #6e6e73; font-weight: 400; font-size: 11px; }
+    .cols h4 small.mark { color: var(--atec); font-weight: 800; }
+    .cols a, .cols p {
+      display: block; font-size: 12px; color: #424245; margin: 6px 0; line-height: 1.4;
+    }
+    .cols a:hover { text-decoration: underline; }
+    .copy-right {
+      margin-top: 28px; padding-top: 16px; border-top: 1px solid #d2d2d7;
+      font-size: 12px; color: #6e6e73; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+
+    /* MOBILE */
+    @media (max-width: 920px) {
+      .lineup-row { grid-template-columns: repeat(3, 1fr); row-gap: 24px; }
+      .news-track { grid-template-columns: 1fr 1fr; }
+      .about { grid-template-columns: 1fr; }
+      .about-copy { padding: 56px 24px 24px; text-align: center; max-width: none; }
+      .about .ctas { justify-content: center; }
+      .cols { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 734px) {
+      .nav-links { display: none; }
+      .menu-btn { display: flex; }
+      .nav.open .nav-links {
+        display: flex; flex-direction: column; position: absolute;
+        top: var(--nav-h); left: 0; right: 0;
+        background: #fff; padding: 20px 24px 28px; gap: 18px; align-items: flex-start;
+        border-bottom: 1px solid var(--line);
+      }
+      .nav.open .nav-links a { flex-direction: row; gap: 8px; font-size: 17px; }
+      .nav.open .nav-links a small { font-size: 12px; }
+      .grid { grid-template-columns: 1fr; }
+      .lineup-row { grid-template-columns: repeat(2, 1fr); }
+      .news-track { grid-template-columns: 1fr; }
+      .copy { padding-top: 48px; }
+      .billboard { min-height: 640px; }
+      .tile { min-height: 520px; }
+      .cols { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">본문 바로가기 Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#top" aria-label="ATEC home">
+        <b>ATEC</b><span>에이텍</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기 Open menu" aria-expanded="false">
+        <i></i><i></i>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#lineup">솔루션 <small>Solutions</small></a></li>
+        <li><a href="#devices">기기 <small>Devices</small></a></li>
+        <li><a href="#products">제품 <small>Products</small></a></li>
+        <li><a href="#about">회사소개 <small>About</small></a></li>
+        <li><a href="#news">뉴스 <small>News</small></a></li>
+        <li><a href="#support">고객지원 <small>Support</small></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="stage" id="top">
+      <article class="billboard hero-minimal" id="hero" aria-labelledby="hero-title">
+        <div class="hero-parallax" aria-hidden="true">
+          <img class="hero-float hero-float-a" src="images/financial-2.png" alt="" data-depth="28" />
+          <img class="hero-float hero-float-b" src="images/financial-1.png" alt="" data-depth="18" />
+          <img class="hero-float hero-float-c" src="images/overseas-1.png" alt="" data-depth="36" />
+        </div>
+        <div class="copy">
+          <p class="eyebrow"><span class="mark">ATEC</span> <em class="mark-ko">에이텍</em></p>
+          <h1 id="hero-title">글로벌 No.1<br />자동화 플랫폼.</h1>
+          <p class="sub-en">The global No.1 automation platform.</p>
+          <div class="ctas">
+            <a href="#about">더 알아보기 <span>Learn more</span></a>
+            <a href="#lineup">솔루션 보기 <span>View solutions</span></a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- PRODUCT LINEUP OVERVIEW -->
+    <section class="lineup" id="lineup">
+      <h2>솔루션 라인업을 살펴보세요.</h2>
+      <p class="sub-en">Explore the <span class="mark">ATEC</span> solution lineup.</p>
+      <div class="lineup-row">
+        <a class="lineup-item" href="#financial">
+          <div class="thumb"><img src="images/financial-2.png" alt="Financial ATM"></div>
+          <strong>Financial</strong>
+          <div class="ko">금융 솔루션</div>
+          <span class="go">더 알아보기 ›</span>
+        </a>
+        <a class="lineup-item" href="#retail">
+          <div class="thumb"><img src="images/retail-2.png" alt="Retail ATM"></div>
+          <strong>Retail</strong>
+          <div class="ko">리테일 솔루션</div>
+          <span class="go">더 알아보기 ›</span>
+        </a>
+        <a class="lineup-item" href="#overseas">
+          <div class="thumb"><img src="images/overseas-1.png" alt="Overseas cash recycler"></div>
+          <strong>Overseas</strong>
+          <div class="ko">해외 솔루션</div>
+          <span class="go">더 알아보기 ›</span>
+        </a>
+        <a class="lineup-item" href="#esl">
+          <div class="thumb"><img src="images/esl-4.png" alt="ESL label"></div>
+          <strong>ESL</strong>
+          <div class="ko">전자가격표시기</div>
+          <span class="go">더 알아보기 ›</span>
+        </a>
+        <a class="lineup-item" href="#smart">
+          <div class="thumb"><img src="images/smart-term-1.png" alt="Electronic card terminal"></div>
+          <strong>Smart Tech</strong>
+          <div class="ko">스마트테크</div>
+          <span class="go">더 알아보기 ›</span>
+        </a>
+        <a class="lineup-item" href="#service">
+          <div class="thumb"><img src="images/smart-product.png" alt="Service terminal"></div>
+          <strong>Service Infra</strong>
+          <div class="ko">서비스 인프라</div>
+          <span class="go">더 알아보기 ›</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- DEVICE LINEUP — from atec.kr -->
+    <section class="devices" id="devices">
+      <div class="devices-head">
+        <h2>기기 라인업을 살펴보세요.</h2>
+        <p class="sub-en">Take a closer look at <span class="mark">ATEC</span> devices.</p>
+      </div>
+
+      <div class="device-group" id="devices-financial">
+        <h3>Financial · 금융</h3>
+        <p class="group-en">ATM, TCR, and the digital branch.</p>
+        <div class="device-grid three">
+          <article class="device-card">
+            <div class="mock"><img class="blend" src="images/financial-2.png" alt="ATEC LC71 multifunction ATM"></div>
+            <strong>LC71</strong>
+            <div class="ko">다기능 ATM · Multifunction ATM</div>
+            <p class="spec">23인치 터치 디스플레이. 차세대 세계일류상품.<br />23-inch touch display. Next-generation world-class product.</p>
+            <a class="go" href="#financial">더 알아보기 Learn more ›</a>
+          </article>
+          <article class="device-card">
+            <div class="mock"><img class="blend" src="images/overseas-1.png" alt="ATEC TCR cash recycler"></div>
+            <strong>TCR</strong>
+            <div class="ko">텔러 현금환류기 · Teller Cash Recycler</div>
+            <p class="spec">행원 전용. 대용량 연속 입출금, 시재 관리, 자동정산.<br />Teller-only. High-volume recycle, vault, and auto-settlement.</p>
+            <a class="go" href="#financial">더 알아보기 Learn more ›</a>
+          </article>
+          <article class="device-card">
+            <div class="mock"><img class="blend" src="images/financial-1.png" alt="ATEC Digital Desk"></div>
+            <strong>Digital Desk</strong>
+            <div class="ko">스마트 디지털 데스크 · Smart Digital Desk</div>
+            <p class="spec">제로 UI, 생체인식, 화상상담, AI 뱅커.<br />Zero UI, biometrics, video teller, and AI banker.</p>
+            <a class="go" href="#overseas">더 알아보기 Learn more ›</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="device-group" id="devices-retail">
+        <h3>Retail · 리테일</h3>
+        <p class="group-en">Cash recycling and store settlement.</p>
+        <div class="device-grid three">
+          <article class="device-card">
+            <div class="mock"><img class="blend" src="images/retail-1.png" alt="ATEC LC71AR settlement ATM"></div>
+            <strong>LC71AR</strong>
+            <div class="ko">매장 정산 ATM · Cashier / Settlement ATM</div>
+            <p class="spec">지폐 환류 최대 13,600매, 동전 입출금, 실시간 시재.<br />Up to 13,600-note recycle, coin I/O, real-time cash inventory.</p>
+            <a class="go" href="#retail">더 알아보기 Learn more ›</a>
+          </article>
+          <article class="device-card">
+            <div class="mock"><img class="blend" src="images/retail-2.png" alt="ATEC cash recycler"></div>
+            <strong>Cash Recycler</strong>
+            <div class="ko">통합 현금정산기 · Integrated cash settlement</div>
+            <p class="spec">지폐·동전·상품권·수표까지 한 대에서 처리.<br />Bills, coins, vouchers, and checks — in one machine.</p>
+            <a class="go" href="#retail">더 알아보기 Learn more ›</a>
+          </article>
+          <article class="device-card">
+            <div class="mock"><img class="blend" src="images/financial-3.png" alt="ATEC self-service kiosk"></div>
+            <strong>Self Kiosk</strong>
+            <div class="ko">셀프 키오스크 · Self-service kiosk</div>
+            <p class="spec">매장 업무를 단순화하는 차세대 스마트 솔루션.<br />Next-gen smart solution that simplifies store operations.</p>
+            <a class="go" href="#retail">더 알아보기 Learn more ›</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="device-group" id="devices-esl">
+        <h3>ESL · 전자가격표시기</h3>
+        <p class="group-en">Automated product information in real time.</p>
+        <div class="device-grid three">
+          <article class="device-card">
+            <div class="mock"><img src="images/esl-1.png" alt="ATEC custom ESL lineup"></div>
+            <strong>Custom ESL</strong>
+            <div class="ko">맞춤형 ESL · Store-fit labels</div>
+            <p class="spec">대형 매장부터 소형 매장까지 맞춤 제품군.<br />A full range for large stores to compact shops.</p>
+            <a class="go" href="#esl">더 알아보기 Learn more ›</a>
+          </article>
+          <article class="device-card">
+            <div class="mock"><img src="images/esl-2.png" alt="ATEC ESL gateway"></div>
+            <strong>Open Gateway</strong>
+            <div class="ko">오픈형 게이트웨이 · IoT gateway</div>
+            <p class="spec">안정화된 무선 통신. 에러 없는 운영.<br />Proven wireless communication for error-free operation.</p>
+            <a class="go" href="#esl">더 알아보기 Learn more ›</a>
+          </article>
+          <article class="device-card">
+            <div class="mock"><img src="images/esl-4.png" alt="ATEC industry ESL"></div>
+            <strong>Industry ESL</strong>
+            <div class="ko">유통·인더스트리 · Retail to industry</div>
+            <p class="spec">검증된 기술로 유통에서 산업 현장까지.<br />From retail floors to industrial sites.</p>
+            <a class="go" href="#esl">더 알아보기 Learn more ›</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="device-group" id="devices-smart">
+        <h3>Smart Tech · 전자카드 단말기</h3>
+        <p class="group-en">CWMA-PAD-22RO series for construction workforce.</p>
+        <div class="device-grid">
+          <article class="device-card">
+            <div class="mock"><img src="images/smart-term-1.png" alt="Wall-mount electronic card terminal"></div>
+            <strong>Wall</strong>
+            <div class="ko">벽부형 · Wall-mount</div>
+            <p class="spec">벽면 고정. 230 × 300 × 413 mm.<br />Fixed to the wall for daily site entry.</p>
+          </article>
+          <article class="device-card">
+            <div class="mock"><img src="images/smart-term-2.png" alt="Portable electronic card terminal"></div>
+            <strong>Portable</strong>
+            <div class="ko">이동형 · Portable</div>
+            <p class="spec">내장 배터리, 완충 후 최장 6시간.<br />Built-in battery. Up to 6 hours per charge.</p>
+          </article>
+          <article class="device-card">
+            <div class="mock"><img src="images/smart-term-3.png" alt="Stand-type electronic card terminal"></div>
+            <strong>Stand</strong>
+            <div class="ko">스탠드형 · Floor stand</div>
+            <p class="spec">본체 150 × 156 × 1300 mm.<br />Freestanding body with floor plate.</p>
+          </article>
+          <article class="device-card">
+            <div class="mock"><img src="images/smart-term-4.png" alt="Gate-type electronic card terminal"></div>
+            <strong>Gate</strong>
+            <div class="ko">게이트형 · Gate type</div>
+            <p class="spec">근무관리 서버와 프로토콜 연동.<br />Linked to the workforce management server.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT BILLBOARDS -->
+    <section class="stage" id="products">
+      <article class="billboard alt" id="financial">
+        <div class="copy">
+          <p class="eyebrow">Financial Solution <em>금융 솔루션</em></p>
+          <h2>Picture the Future.</h2>
+          <p class="sub-ko">미래의 금융 경험을 그립니다.</p>
+          <p class="sub-en">32년 금융 노하우. 전 세계 15개국, ATM/TCR 약 66,000대.<br />32 years of know-how. About 66,000 ATM/TCR units across 15 countries.</p>
+          <div class="spec-pills">
+            <span>LC71 다기능 ATM</span>
+            <span>TCR 텔러 환류기</span>
+            <span>디지털 데스크</span>
+            <span>화상상담 · OCR · 생체인식</span>
+          </div>
+          <div class="ctas">
+            <a href="#devices-financial">기기 보기 <span>View devices</span></a>
+            <a href="https://www.atec.kr/atec/business/financial_solution.html" target="_blank" rel="noopener">더 알아보기 <span>Learn more</span></a>
+          </div>
+        </div>
+        <div class="visual has-photo">
+          <div class="photo-row">
+            <img class="photo blend shadow" src="images/financial-2.png" alt="ATEC multifunction ATM">
+            <img class="photo blend shadow" src="images/financial-1.png" alt="ATEC Digital Desk">
+          </div>
+        </div>
+      </article>
+
+      <article class="billboard" id="retail">
+        <div class="copy">
+          <p class="eyebrow">Retail Solution <em>리테일 솔루션</em></p>
+          <h2>Everything is Simple.</h2>
+          <p class="sub-ko">복잡한 매장 업무를 간편하게.</p>
+          <p class="sub-en">지폐·동전·상품권·수표까지, 국산 통합 현금정산 솔루션.<br />Bills, coins, vouchers, and checks — in one localized cash system.</p>
+          <div class="spec-pills">
+            <span>LC71AR 정산 ATM</span>
+            <span>통합 현금정산기</span>
+            <span>셀프 키오스크</span>
+            <span>실시간 시재 관리</span>
+          </div>
+          <div class="ctas">
+            <a href="#devices-retail">기기 보기 <span>View devices</span></a>
+            <a href="https://www.atec.kr/atec/business/retail_solution.html" target="_blank" rel="noopener">더 알아보기 <span>Learn more</span></a>
+          </div>
+        </div>
+        <div class="visual has-photo">
+          <img class="photo blend shadow" src="images/retail-1.png" alt="ATEC LC71AR retail settlement ATM">
+        </div>
+      </article>
+
+      <div class="grid">
+        <article class="tile" id="overseas">
+          <div class="copy">
+            <p class="eyebrow">Overseas <em>해외</em></p>
+            <h2>The Global leader<br />in digital experience.</h2>
+            <p class="sub-ko" style="font-size:17px;">디지털 컨시어지, AI 뱅커, 다기능 ATM.</p>
+            <p class="sub-en">Digital concierge, conversational AI banker, and multifunctional ATM.</p>
+            <div class="ctas">
+              <a href="https://www.atec.kr/atec/business/overseas_solution.html" target="_blank" rel="noopener">더 알아보기 <span>Learn more</span></a>
+            </div>
+          </div>
+          <div class="visual has-photo">
+            <img class="photo blend shadow" src="images/overseas-2.png" alt="ATEC overseas ATM">
+          </div>
+        </article>
+
+        <article class="tile" id="esl">
+          <div class="copy">
+            <p class="eyebrow">ESL Solution <em>전자가격표시기</em></p>
+            <h2>가격 정보가<br />실시간으로.</h2>
+            <p class="sub-en">Automated product information in real time.<br />대형부터 소형 매장까지 맞춤 ESL, 오픈형 게이트웨이.</p>
+            <div class="ctas">
+              <a href="#devices-esl">기기 보기 <span>View devices</span></a>
+              <a href="https://www.atec.kr/atec/business/esl_solution.html" target="_blank" rel="noopener">더 알아보기 <span>Learn more</span></a>
+            </div>
+          </div>
+          <div class="visual has-photo">
+            <img class="photo shadow" src="images/esl-1.png" alt="ATEC ESL electronic shelf labels">
+          </div>
+        </article>
+
+        <article class="tile" id="smart">
+          <div class="copy">
+            <p class="eyebrow">Smart Tech <em>스마트테크</em></p>
+            <h2>전자카드 한 장으로<br />현장을 기록합니다.</h2>
+            <p class="sub-en">CWMA-PAD-22RO. 건설근로자공제회 전자카드 단말기.<br />Wall, portable, stand, and gate — 8-inch C-Touch, RFID &amp; fingerprint.</p>
+            <div class="ctas">
+              <a href="#devices-smart">기기 보기 <span>View devices</span></a>
+              <a href="https://www.atec.kr/atec/business/smart_solution.html" target="_blank" rel="noopener">더 알아보기 <span>Learn more</span></a>
+            </div>
+          </div>
+          <div class="visual has-photo">
+            <img class="photo shadow" src="images/smart-product.png" alt="ATEC electronic card terminals" style="mix-blend-mode:multiply;">
+          </div>
+        </article>
+
+        <article class="tile" id="service">
+          <div class="copy">
+            <p class="eyebrow">Service Infra <em>서비스 인프라</em></p>
+            <h2>Closer to<br />the customer.</h2>
+            <p class="sub-ko" style="font-size:17px;">전국 직영 7개 지사, 29개 센터. TIMS · NMS.</p>
+            <p class="sub-en">7 branches, 29 centers. From call to recovery — 1800-5200.</p>
+            <div class="ctas">
+              <a href="#support">고객센터 <span>Support</span></a>
+              <a href="https://www.atec.kr/atec/business/service_infra_solution.html" target="_blank" rel="noopener">더 알아보기 <span>Learn more</span></a>
+            </div>
+          </div>
+          <div class="visual has-photo">
+            <img class="photo shadow" src="images/hero-banner-2.jpg" alt="ATEC customer service">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="about-copy">
+        <p class="eyebrow">About <span class="mark">ATEC</span> <em class="mark-ko">회사소개</em></p>
+        <h2>자동화 플랫폼<br />전문기업.</h2>
+        <p class="sub-ko" style="color:#1d1d1f;font-size:18px;">사용자 중심의 더 편리한 금융·유통 자동화 환경을 만듭니다.</p>
+        <p class="sub-en">Creating more convenient, user-centered financial and retail automation.</p>
+        <div class="ctas" style="justify-content:flex-start;">
+          <a href="#about">회사 소개 <span>About us</span></a>
+          <a href="#news">소식 보기 <span>Latest news</span></a>
+        </div>
+      </div>
+      <div class="about-visual has-photo" aria-hidden="true"></div>
+    </section>
+
+    <!-- NEWS -->
+    <section class="news" id="news">
+      <div class="news-head">
+        <h2><span class="mark-ko">에이텍</span> 소식.</h2>
+        <p class="sub-en">The latest from <span class="mark">ATEC</span>.</p>
+      </div>
+      <div class="news-track">
+        <article class="news-card">
+          <div class="news-thumb"><img src="images/news-1.jpg" alt="ATEC news"></div>
+          <p class="meta">2025 · Award</p>
+          <h3>이천만불 수출의 탑 수상</h3>
+          <p class="en">Awarded the $20 Million Export Tower.</p>
+        </article>
+        <article class="news-card">
+          <div class="news-thumb"><img src="images/hero-banner-3.jpg" alt="ATEC recognition"></div>
+          <p class="meta">2025 · Recognition</p>
+          <h3>과학기술진흥유공 부총리표창</h3>
+          <p class="en">Deputy Prime Minister’s Citation for Science &amp; Technology.</p>
+        </article>
+        <article class="news-card">
+          <div class="news-thumb"><img src="images/financial-4.png" alt="ATEC ATM"></div>
+          <p class="meta">2025 · Innovation</p>
+          <h3>한국발명진흥회장 표창 수상</h3>
+          <p class="en">Commendation from the Korea Invention Promotion Association.</p>
+        </article>
+        <article class="news-card">
+          <div class="news-thumb"><img src="images/overseas-1.png" alt="ATEC USA"></div>
+          <p class="meta">Global · <span class="mark">ATEC</span> USA</p>
+          <h3><span class="mark">ATEC</span> USA 미국 법인 이전</h3>
+          <p class="en"><span class="mark">ATEC</span> USA relocates its U.S. operations.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="support">
+    <div class="foot-inner">
+      <p class="legal">
+        제품 사진은 <span class="mark-ko">에이텍</span> 공식 사이트에서 가져왔습니다.
+        Product photography is sourced from the official <span class="mark">ATEC</span> website.
+        제품 사양은 변경될 수 있습니다. Specifications are subject to change.
+        출처 Source: <a href="https://www.atec.kr/atec/main/main.html">atec.kr</a>
+      </p>
+      <div class="cols">
+        <div>
+          <h4>솔루션 <small>Solutions</small></h4>
+          <a href="#financial">Financial 금융</a>
+          <a href="#retail">Retail 리테일</a>
+          <a href="#overseas">Overseas 해외</a>
+          <a href="#esl">ESL 전자가격표시기</a>
+          <a href="#smart">Smart Tech 스마트테크</a>
+          <a href="#service">Service Infra 서비스</a>
+        </div>
+        <div>
+          <h4>기기 <small>Devices</small></h4>
+          <a href="#devices-financial">LC71 · TCR · Digital Desk</a>
+          <a href="#devices-retail">LC71AR · 정산기 · 키오스크</a>
+          <a href="#devices-esl">ESL · Gateway</a>
+          <a href="#devices-smart">전자카드 단말기 4종</a>
+        </div>
+        <div>
+          <h4>고객지원 <small>Support</small></h4>
+          <p>고객센터 Customer Center</p>
+          <p><strong>1800-5200</strong></p>
+          <p>평일 Weekdays 08:30–18:00</p>
+          <p>토·공휴일 Sat &amp; Holidays 09:00–18:00</p>
+        </div>
+        <div>
+          <h4><span class="mark-ko">에이텍</span> <small class="mark">ATEC</small></h4>
+          <p>경기도 성남시 분당구 판교로 289</p>
+          <p>289 Pangyo-ro, Bundang-gu, Seongnam</p>
+          <p><span class="mark-ko">에이텍</span>빌딩 <span class="mark">ATEC</span> Building</p>
+          <a href="#about">회사소개 About</a>
+          <a href="#news">뉴스 News</a>
+        </div>
+      </div>
+      <div class="copy-right">
+        <span>Copyright © 2026 <span class="mark">ATEC</span> Inc. All rights reserved. <span class="mark-ko">에이텍</span>. 모든 권리 보유.</span>
+        <span>대한민국 · Republic of Korea</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById("nav");
+    const btn = document.getElementById("menuBtn");
+    btn.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.querySelectorAll(".nav-links a").forEach((a) => {
+      a.addEventListener("click", () => {
+        nav.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const hero = document.getElementById("hero");
+    const floats = hero ? [...hero.querySelectorAll(".hero-float")] : [];
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (hero && floats.length && !reduceMotion) {
+      let mx = 0, my = 0, cx = 0, cy = 0;
+      hero.addEventListener("mousemove", (e) => {
+        const r = hero.getBoundingClientRect();
+        mx = (e.clientX - r.left) / r.width - 0.5;
+        my = (e.clientY - r.top) / r.height - 0.5;
+      });
+      hero.addEventListener("mouseleave", () => { mx = 0; my = 0; });
+      const tick = () => {
+        cx += (mx - cx) * 0.07;
+        cy += (my - cy) * 0.07;
+        floats.forEach((el) => {
+          const d = Number(el.dataset.depth) || 20;
+          const extra = "translateY(-50%) ";
+          el.style.transform = `${extra}translate3d(${cx * d}px, ${cy * d * 0.7}px, 0) rotateY(${cx * 8}deg) rotateX(${-cy * 5}deg)`;
+        });
+        requestAnimationFrame(tick);
+      };
+      tick();
+    }
+  </script>
+</body>
+</html>
